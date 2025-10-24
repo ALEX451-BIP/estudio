@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herramientas Útiles - Web Multifunciones</title>
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #7209b7;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4cc9f0;
+            --warning-color: #f72585;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-color);
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 15px 15px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab-btn:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .tools-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .tool-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .tool-icon {
+            font-size: 1.5rem;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        
+        button:hover {
+            background: var(--secondary-color);
+        }
+        
+        .result {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            min-height: 50px;
+            word-break: break-word;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1rem;
+            color: #6c757d;
+        }
+        
+        @media (max-width: 768px) {
+            .tools-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Web Multifunciones</h1>
+        <p class="subtitle">Todas las herramientas útiles en un solo lugar</p>
+    </header>
+    
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="productivity">Productividad</button>
+            <button class="tab-btn" data-tab="calculators">Calculadoras</button>
+            <button class="tab-btn" data-tab="converters">Conversores</button>
+            <button class="tab-btn" data-tab="utilities">Utilidades</button>
+        </div>
+        
+        <div id="productivity" class="tab-content">
+            <div class="tools-container">
+                <!-- Lista de Tareas -->
+                <div class="tool-card">
+                    <h2 class="tool-title"><span class="tool-icon">📝</span> Lista de Tareas</h2>
+                    <div class="todo-input">
+                        <input type="text" id="taskInput" placeholder="Agregar nueva tarea...">
+                        <button id="addTaskBtn">Agregar</button>
+                    </div>
+                    <ul id="taskList"></ul>
+                </div>
+                
+                <!-- Notas Rápidas -->
+                <div class="tool-card">
+                    <h2 class="tool-title"><span class="tool-icon">📒</span> Notas Rápidas</h2>
+                    <textarea id="notes" rows="6" placeholder="Escribe tus notas aquí..."></textarea>
+                    <button id="saveNotes">Guardar Notas</button>
+                </div>
+                
+                <!-- Temporizador Pomodoro -->
+                <div class="tool-card">
+                    <h2 class="tool-title"><span class="tool-icon">⏱️</span> Temporizador Pomodoro</h2>
+                    <div style="text-align: center;">
+                        <div id="pomodoroTimer" style="font-size: 3rem; font-weight: bold; margin: 1rem 0;">25:00</div>
+                        <div>
+                            <button id="startPomodoro">Iniciar</button>
+                            <button id="pausePomodoro">Pausar</button>
+                            <button id="resetPomodoro">Reiniciar</button>
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <label for="workDuration">Duración trabajo (min):</label>
+                            <input type="number" id="workDuration" min="1" max="60" value="25">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="calculators" class="tab-content hidden">
+            <div class="tools-container">
+                <!-- Calculadora Básica -->
+                <div class="tool-card">
+                    <h2 class="tool-title"><span class="tool-icon">🧮</span> Calculadora</h2>
+                    <input type="text" id="calcDisplay" readonly>
+                    <div class="calc-buttons" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;">
+                        <button class="calc-btn">7</button>
+                        <button class="calc-btn">8</button>
+                        <button class="calc-btn">9</button>
+                        <button class="calc-btn op">/</button>
+                        <button class="calc-btn">4</button>
+                        <button class="calc-btn">5</button>
+                        <button class="calc-btn">6</button>
+                        <button class="calc-btn op">*</button>
+                        <button class="calc-btn">1</button>
+                        <button class="calc-btn">2</button>
+                        <button class="calc-btn">3</button>
+                        <button class="calc-btn op">-</button>
+                        <button class="calc-btn">0</button>
+                        <button class="calc-btn">.</button>
+                        <button class="calc-btn" id="calcEquals">=</button>
+                        <button class="calc-btn op">+</button>
+                        <button class="calc-btn" id="calcClear" style="grid-column: span 2;">C</button>
+                        <button class="calc-btn" id="calcBackspace" style="grid-column: span 2;">⌫</button>
+                    </div>
+                </div>
+                
+                <!-- Calculadora de IMC -->
+                <div class="tool-card">
+                    <h2 class="tool-title"><span class="tool-icon">⚖️</span> Calculadora de IMC</h2>
+                    <input type="number" id="weight" placeholder="Peso (kg)" step="0.1">
+                    <input type="number" id="height" placeholder="Altura (cm)">
+                    <button id="calculateBMI">Calcular IMC</button>
+                    <div class="result" id="bmiResult"></div>
+                </div>
+                
+                <!-- Calculadora de Propinas -->
+                <div class="tool-card">
+                    <h2 class="tool-title"><span class="tool-icon">💰</span> Calculadora de Propinas</h2>
+                    <input type="number" id="billAmount" placeholder="Monto de la cuenta">
+                    <input type="number" id="tipPercentage" placeholder="Porcentaje de propina" value="15">
+                    <input type="number" id="peopleCount" placeholder="Número de personas" value="1">
+                    <button id="calculateTip">Calcular Propina</button>
+                    <div class="result" id="tipResult"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="converters" class="tab-content hidden">
+            <div class="tools-container">
+                <!-- Conversor de Monedas -->
+                <div class="tool-card">
+                    <h2 class="tool-title"><span class="tool-icon">💱</span> Conversor de Monedas</h2>
+                    <input type="number" id="amount" placeholder="Cantidad" value="1">
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                        <select id="fromCurrency">
+                            <option value="USD">USD - Dólar Estadounidense</option>
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="MXN" selected>MXN - Peso Mexicano</option>
+                            <option value="GBP">GBP - Libra Esterlina</option>
+                            <option value="JPY">JPY - Yen Japonés</option>
+                        </select>
+                        <button id="swapCurrencies">⇄</button>
+                        <select id="toCurrency">
+                            <option value="USD">USD - Dólar Estadounidense</option>
+                            <option value="EUR" selected>EUR - Euro</option>
+                            <option value="MXN">MXN - Peso Mexicano</option>
+                            <option value="GBP">GBP - Libra Esterlina</option>
+                            <option value="JPY">JPY - Yen Japonés</option>
+                        </select>
+                    </div>
+                    <button id="convertCurrency">Convertir</button>
+                    <div class="result" id="currencyResult"></div>
+                </div>
+                
+                <!-- Conversor de Unidades -->
+                <div class="tool-card">
+                    <h2 class="tool-title"><span class="tool-icon">📏</span> Conversor de Unidades</h2>
+                    <input type="number" id="unitValue" placeholder="Valor" value="1">
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                        <select id="unitType">
+                            <option value="length">Longitud</option>
+                            <option value="weight">Peso</option>
+                            <option value="temperature">Temperatura</option>
+                            <option value="area">Área</option>
+                        </select>
+                        <select id="fromUnit"></select>
+                        <select id="toUnit"></select>
+                    </div>
+                    <button id="convertUnits">Convertir</button>
+                    <div class="result" id="unitResult"></div>
+                </div>
+                
+                <!-- Generador de Contraseñas -->
+                <div class="tool-card">
+                    <h2 class="tool-title"><span class="tool-icon">🔒</span> Generador de Contraseñas</h2>
+                    <div style="margin-bottom: 1rem;">
+                        <label for="passwordLength">Longitud:</label>
+                        <input type="range" id="passwordLength" min="6" max="30" value="12">
+                        <span id="lengthValue">12</span>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <input type="checkbox" id="includeUppercase" checked>
+                        <label for="includeUppercase">Incluir mayúsculas</label>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <input type="checkbox" id="includeNumbers" checked>
+                        <label for="includeNumbers">Incluir números</label>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <input type="checkbox" id="includeSymbols">
+                        <label for="includeSymbols">Incluir símbolos</label>
+                    </div>
+                    <button id="generatePassword">Generar Contraseña</button>
+                    <div class="result" id="passwordResult"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="utilities" class="tab-content hidden">
+            <div class="tools-container">
+                <!-- Reloj Mundial -->
+                <div class="tool-card">
+                    <h2 class="tool-title"><span class="tool-icon">🌍</span> Reloj Mundial</h2>
+                    <div id="worldClock" style="text-align: center; font-size: 1.5rem; margin: 1rem 0;"></div>
+                    <select id="timezoneSelect">
+                        <option value="local">Hora Local</option>
+                        <option value="America/New_York">Nueva York (EST)</option>
+                        <option value="Europe/London">Londres (GMT)</option>
+                        <option value="Europe/Paris">París (CET)</option>
+                        <option value="Asia/Tokyo">Tokio (JST)</option>
+                        <option value="Australia/Sydney">Sídney (AEST)</option>
+                    </select>
+                </div>
+                
+                <!-- Generador de QR -->
+                <div class="tool-card">
+                    <h2 class="tool-title"><span class="tool-icon">📱</span> Generador de Códigos QR</h2>
+                    <input type="text" id="qrText" placeholder="Texto o URL para el código QR">
+                    <button id="generateQR">Generar QR</button>
+                    <div id="qrCode" style="text-align: center; margin-top: 1rem;"></div>
+                </div>
+                
+                <!-- Calculadora de Fechas -->
+                <div class="tool-card">
+                    <h2 class="tool-title"><span class="tool-icon">📅</span> Calculadora de Fechas</h2>
+                    <label for="startDate">Fecha de inicio:</label>
+                    <input type="date" id="startDate">
+                    <label for="endDate">Fecha de fin:</label>
+                    <input type="date" id="endDate">
+                    <button id="calculateDateDiff">Calcular Diferencia</button>
+                    <div class="result" id="dateResult"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Web Multifunciones - Herramientas útiles para el día a día</p>
+    </footer>
+
+    <script>
+        // Navegación por pestañas
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remover clase activa de todos los botones
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Añadir clase activa al botón clickeado
+                button.classList.add('active');
+                
+                // Ocultar todos los contenidos
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+                
+                // Mostrar el contenido correspondiente
+                const tabId = button.getAttribute('data-tab');
+                document.getElementById(tabId).classList.remove('hidden');
+            });
+        });
+
+        // Lista de Tareas
+        const taskInput = document.getElementById('taskInput');
+        const addTaskBtn = document.getElementById('addTaskBtn');
+        const taskList = document.getElementById('taskList');
+        
+        addTaskBtn.addEventListener('click', addTask);
+        taskInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addTask();
+        });
+        
+        function addTask() {
+            const taskText = taskInput.value.trim();
+            if (taskText === '') return;
+            
+            const taskItem = document.createElement('li');
+            taskItem.style.display = 'flex';
+            taskItem.style.justifyContent = 'space-between';
+            taskItem.style.alignItems = 'center';
+            taskItem.style.padding = '0.5rem 0';
+            taskItem.style.borderBottom = '1px solid #eee';
+            
+            const taskSpan = document.createElement('span');
+            taskSpan.textContent = taskText;
+            
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = 'Eliminar';
+            deleteBtn.style.background = 'var(--warning-color)';
+            deleteBtn.style.padding = '0.3rem 0.8rem';
+            deleteBtn.style.fontSize = '0.8rem';
+            
+            deleteBtn.addEventListener('click', () => {
+                taskList.removeChild(taskItem);
+            });
+            
+            taskItem.appendChild(taskSpan);
+            taskItem.appendChild(deleteBtn);
+            taskList.appendChild(taskItem);
+            
+            taskInput.value = '';
+            taskInput.focus();
+        }
+
+        // Notas Rápidas
+        const notesTextarea = document.getElementById('notes');
+        const saveNotesBtn = document.getElementById('saveNotes');
+        
+        // Cargar notas guardadas si existen
+        if (localStorage.getItem('quickNotes')) {
+            notesTextarea.value = localStorage.getItem('quickNotes');
+        }
+        
+        saveNotesBtn.addEventListener('click', () => {
+            localStorage.setItem('quickNotes', notesTextarea.value);
+            alert('Notas guardadas correctamente');
+        });
+
+        // Temporizador Pomodoro
+        const pomodoroTimer = document.getElementById('pomodoroTimer');
+        const startPomodoroBtn = document.getElementById('startPomodoro');
+        const pausePomodoroBtn = document.getElementById('pausePomodoro');
+        const resetPomodoroBtn = document.getElementById('resetPomodoro');
+        const workDurationInput = document.getElementById('workDuration');
+        
+        let pomodoroInterval;
+        let isRunning = false;
+        let timeLeft = 25 * 60; // 25 minutos en segundos
+        
+        function updatePomodoroDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            pomodoroTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        startPomodoroBtn.addEventListener('click', () => {
+            if (isRunning) return;
+            
+            isRunning = true;
+            workDurationInput.disabled = true;
+            
+            pomodoroInterval = setInterval(() => {
+                timeLeft--;
+                updatePomodoroDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(pomodoroInterval);
+                    isRunning = false;
+                    workDurationInput.disabled = false;
+                    alert('¡Tiempo completado! Toma un descanso.');
+                }
+            }, 1000);
+        });
+        
+        pausePomodoroBtn.addEventListener('click', () => {
+            clearInterval(pomodoroInterval);
+            isRunning = false;
+        });
+        
+        resetPomodoroBtn.addEventListener('click', () => {
+            clearInterval(pomodoroInterval);
+            isRunning = false;
+            workDurationInput.disabled = false;
+            timeLeft = parseInt(workDurationInput.value) * 60;
+            updatePomodoroDisplay();
+        });
+        
+        workDurationInput.addEventListener('change', () => {
+            if (!isRunning) {
+                timeLeft = parseInt(workDurationInput.value) * 60;
+                updatePomodoroDisplay();
+            }
+        });
+        
+        updatePomodoroDisplay();
+
+        // Calculadora Básica
+        const calcDisplay = document.getElementById('calcDisplay');
+        const calcButtons = document.querySelectorAll('.calc-btn');
+        
+        let currentInput = '';
+        let previousInput = '';
+        let operation = null;
+        
+        calcButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const value = button.textContent;
+                
+                if (button.id === 'calcClear') {
+                    currentInput = '';
+                    previousInput = '';
+                    operation = null;
+                    calcDisplay.value = '';
+                } else if (button.id === 'calcBackspace') {
+                    currentInput = currentInput.slice(0, -1);
+                    calcDisplay.value = currentInput;
+                } else if (button.id === 'calcEquals') {
+                    if (previousInput && currentInput && operation) {
+                        currentInput = calculate(parseFloat(previousInput), parseFloat(currentInput), operation);
+                        calcDisplay.value = currentInput;
+                        previousInput = '';
+                        operation = null;
+                    }
+                } else if (button.classList.contains('op')) {
+                    if (currentInput === '') return;
+                    
+                    if (previousInput && operation) {
+                        currentInput = calculate(parseFloat(previousInput), parseFloat(currentInput), operation);
+                    }
+                    
+                    operation = value;
+                    previousInput = currentInput;
+                    currentInput = '';
+                    calcDisplay.value = '';
+                } else {
+                    currentInput += value;
+                    calcDisplay.value = currentInput;
+                }
+            });
+        });
+        
+        function calculate(a, b, op) {
+            switch(op) {
+                case '+': return (a + b).toString();
+                case '-': return (a - b).toString();
+                case '*': return (a * b).toString();
+                case '/': return b !== 0 ? (a / b).toString() : 'Error';
+                default: return 'Error';
+            }
+        }
+
+        // Calculadora de IMC
+        const weightInput = document.getElementById('weight');
+        const heightInput = document.getElementById('height');
+        const calculateBMIBtn = document.getElementById('calculateBMI');
+        const bmiResult = document.getElementById('bmiResult');
+        
+        calculateBMIBtn.addEventListener('click', () => {
+            const weight = parseFloat(weightInput.value);
+            const height = parseFloat(heightInput.value) / 100; // Convertir cm a m
+            
+            if (isNaN(weight) || isNaN(height) || height === 0) {
+                bmiResult.textContent = 'Por favor, ingresa valores válidos';
+                return;
+            }
+            
+            const bmi = weight / (height * height);
+            let category = '';
+            
+            if (bmi < 18.5) category = 'Bajo peso';
+            else if (bmi < 25) category = 'Peso normal';
+            else if (bmi < 30) category = 'Sobrepeso';
+            else category = 'Obesidad';
+            
+            bmiResult.innerHTML = `Tu IMC es: <strong>${bmi.toFixed(1)}</strong><br>Clasificación: <strong>${category}</strong>`;
+        });
+
+        // Calculadora de Propinas
+        const billAmountInput = document.getElementById('billAmount');
+        const tipPercentageInput = document.getElementById('tipPercentage');
+        const peopleCountInput = document.getElementById('peopleCount');
+        const calculateTipBtn = document.getElementById('calculateTip');
+        const tipResult = document.getElementById('tipResult');
+        
+        calculateTipBtn.addEventListener('click', () => {
+            const billAmount = parseFloat(billAmountInput.value);
+            const tipPercentage = parseFloat(tipPercentageInput.value);
+            const peopleCount = parseInt(peopleCountInput.value);
+            
+            if (isNaN(billAmount) || isNaN(tipPercentage) || isNaN(peopleCount)) {
+                tipResult.textContent = 'Por favor, ingresa valores válidos';
+                return;
+            }
+            
+            const tipAmount = billAmount * (tipPercentage / 100);
+            const totalAmount = billAmount + tipAmount;
+            const amountPerPerson = totalAmount / peopleCount;
+            
+            tipResult.innerHTML = `
+                Propina: <strong>$${tipAmount.toFixed(2)}</strong><br>
+                Total: <strong>$${totalAmount.toFixed(2)}</strong><br>
+                ${peopleCount > 1 ? `Por persona: <strong>$${amountPerPerson.toFixed(2)}</strong>` : ''}
+            `;
+        });
+
+        // Conversor de Monedas (simulado)
+        const amountInput = document.getElementById('amount');
+        const fromCurrencySelect = document.getElementById('fromCurrency');
+        const toCurrencySelect = document.getElementById('toCurrency');
+        const swapCurrenciesBtn = document.getElementById('swapCurrencies');
+        const convertCurrencyBtn = document.getElementById('convertCurrency');
+        const currencyResult = document.getElementById('currencyResult');
+        
+        // Tasas de cambio simuladas (en un caso real, usarías una API)
+        const exchangeRates = {
+            USD: { EUR: 0.85, MXN: 20.5, GBP: 0.73, JPY: 110.5 },
+            EUR: { USD: 1.18, MXN: 24.1, GBP: 0.86, JPY: 130.2 },
+            MXN: { USD: 0.049, EUR: 0.041, GBP: 0.036, JPY: 5.4 },
+            GBP: { USD: 1.37, EUR: 1.16, MXN: 28.1, JPY: 151.3 },
+            JPY: { USD: 0.009, EUR: 0.0077, MXN: 0.185, GBP: 0.0066 }
+        };
+        
+        swapCurrenciesBtn.addEventListener('click', () => {
+            const fromValue = fromCurrencySelect.value;
+            const toValue = toCurrencySelect.value;
+            
+            fromCurrencySelect.value = toValue;
+            toCurrencySelect.value = fromValue;
+        });
+        
+        convertCurrencyBtn.addEventListener('click', () => {
+            const amount = parseFloat(amountInput.value);
+            const fromCurrency = fromCurrencySelect.value;
+            const toCurrency = toCurrencySelect.value;
+            
+            if (isNaN(amount)) {
+                currencyResult.textContent = 'Por favor, ingresa una cantidad válida';
+                return;
+            }
+            
+            if (fromCurrency === toCurrency) {
+                currencyResult.textContent = `$${amount.toFixed(2)} ${fromCurrency} = $${amount.toFixed(2)} ${toCurrency}`;
+                return;
+            }
+            
+            if (exchangeRates[fromCurrency] && exchangeRates[fromCurrency][toCurrency]) {
+                const rate = exchangeRates[fromCurrency][toCurrency];
+                const convertedAmount = amount * rate;
+                
+                currencyResult.textContent = `$${amount.toFixed(2)} ${fromCurrency} = $${convertedAmount.toFixed(2)} ${toCurrency}`;
+            } else {
+                currencyResult.textContent = 'No se pudo realizar la conversión';
+            }
+        });
+
+        // Conversor de Unidades
+        const unitValueInput = document.getElementById('unitValue');
+        const unitTypeSelect = document.getElementById('unitType');
+        const fromUnitSelect = document.getElementById('fromUnit');
+        const toUnitSelect = document.getElementById('toUnit');
+        const convertUnitsBtn = document.getElementById('convertUnits');
+        const unitResult = document.getElementById('unitResult');
+        
+        // Definir unidades por tipo
+        const units = {
+            length: {
+                metros: 1,
+                kilómetros: 1000,
+                centímetros: 0.01,
+                milímetros: 0.001,
+                pies: 0.3048,
+                pulgadas: 0.0254,
+                yardas: 0.9144,
+                millas: 1609.34
+            },
+            weight: {
+                gramos: 1,
+                kilogramos: 1000,
+                libras: 453.592,
+                onzas: 28.3495,
+                toneladas: 1000000
+            },
+            temperature: {
+                celsius: 'celsius',
+                fahrenheit: 'fahrenheit',
+                kelvin: 'kelvin'
+            },
+            area: {
+                'metros cuadrados': 1,
+                'kilómetros cuadrados': 1000000,
+                'hectáreas': 10000,
+                'acres': 4046.86,
+                'pies cuadrados': 0.092903,
+                'pulgadas cuadradas': 0.00064516
+            }
+        };
+        
+        // Llenar selectores de unidades según el tipo seleccionado
+        function populateUnitSelectors() {
+            const type = unitTypeSelect.value;
+            const unitOptions = Object.keys(units[type]);
+            
+            // Limpiar selectores
+            fromUnitSelect.innerHTML = '';
+            toUnitSelect.innerHTML = '';
+            
+            // Llenar selectores
+            unitOptions.forEach(unit => {
+                const fromOption = document.createElement('option');
+                fromOption.value = unit;
+                fromOption.textContent = unit;
+                fromUnitSelect.appendChild(fromOption);
+                
+                const toOption = document.createElement('option');
+                toOption.value = unit;
+                toOption.textContent = unit;
+                toUnitSelect.appendChild(toOption);
+            });
+            
+            // Establecer valores por defecto
+            if (type === 'length') {
+                fromUnitSelect.value = 'metros';
+                toUnitSelect.value = 'pies';
+            } else if (type === 'weight') {
+                fromUnitSelect.value = 'kilogramos';
+                toUnitSelect.value = 'libras';
+            } else if (type === 'temperature') {
+                fromUnitSelect.value = 'celsius';
+                toUnitSelect.value = 'fahrenheit';
+            } else if (type === 'area') {
+                fromUnitSelect.value = 'metros cuadrados';
+                toUnitSelect.value = 'pies cuadrados';
+            }
+        }
+        
+        // Inicializar selectores
+        populateUnitSelectors();
+        
+        // Actualizar cuando cambie el tipo
+        unitTypeSelect.addEventListener('change', populateUnitSelectors);
+        
+        convertUnitsBtn.addEventListener('click', () => {
+            const value = parseFloat(unitValueInput.value);
+            const fromUnit = fromUnitSelect.value;
+            const toUnit = toUnitSelect.value;
+            const type = unitTypeSelect.value;
+            
+            if (isNaN(value)) {
+                unitResult.textContent = 'Por favor, ingresa un valor válido';
+                return;
+            }
+            
+            let result;
+            
+            if (type === 'temperature') {
+                // Conversión de temperatura
+                if (fromUnit === 'celsius') {
+                    if (toUnit === 'fahrenheit') result = (value * 9/5) + 32;
+                    else if (toUnit === 'kelvin') result = value + 273.15;
+                    else result = value;
+                } else if (fromUnit === 'fahrenheit') {
+                    if (toUnit === 'celsius') result = (value - 32) * 5/9;
+                    else if (toUnit === 'kelvin') result = (value - 32) * 5/9 + 273.15;
+                    else result = value;
+                } else if (fromUnit === 'kelvin') {
+                    if (toUnit === 'celsius') result = value - 273.15;
+                    else if (toUnit === 'fahrenheit') result = (value - 273.15) * 9/5 + 32;
+                    else result = value;
+                }
+            } else {
+                // Conversión de otras unidades
+                const fromFactor = units[type][fromUnit];
+                const toFactor = units[type][toUnit];
+                result = value * fromFactor / toFactor;
+            }
+            
+            unitResult.textContent = `${value} ${fromUnit} = ${result.toFixed(6)} ${toUnit}`;
+        });
+
+        // Generador de Contraseñas
+        const passwordLengthInput = document.getElementById('passwordLength');
+        const lengthValueSpan = document.getElementById('lengthValue');
+        const includeUppercaseCheckbox = document.getElementById('includeUppercase');
+        const includeNumbersCheckbox = document.getElementById('includeNumbers');
+        const includeSymbolsCheckbox = document.getElementById('includeSymbols');
+        const generatePasswordBtn = document.getElementById('generatePassword');
+        const passwordResult = document.getElementById('passwordResult');
+        
+        // Actualizar valor de longitud
+        passwordLengthInput.addEventListener('input', () => {
+            lengthValueSpan.textContent = passwordLengthInput.value;
+        });
+        
+        generatePasswordBtn.addEventListener('click', () => {
+            const length = parseInt(passwordLengthInput.value);
+            const includeUppercase = includeUppercaseCheckbox.checked;
+            const includeNumbers = includeNumbersCheckbox.checked;
+            const includeSymbols = includeSymbolsCheckbox.checked;
+            
+            const lowercase = 'abcdefghijklmnopqrstuvwxyz';
+            const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const numbers = '0123456789';
+            const symbols = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            
+            let characters = lowercase;
+            if (includeUppercase) characters += uppercase;
+            if (includeNumbers) characters += numbers;
+            if (includeSymbols) characters += symbols;
+            
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                const randomIndex = Math.floor(Math.random() * characters.length);
+                password += characters[randomIndex];
+            }
+            
+            passwordResult.textContent = password;
+        });
+
+        // Reloj Mundial
+        const worldClock = document.getElementById('worldClock');
+        const timezoneSelect = document.getElementById('timezoneSelect');
+        
+        function updateWorldClock() {
+            const timezone = timezoneSelect.value;
+            let time;
+            
+            if (timezone === 'local') {
+                time = new Date();
+            } else {
+                time = new Date(new Date().toLocaleString("en-US", {timeZone: timezone}));
+            }
+            
+            const hours = time.getHours().toString().padStart(2, '0');
+            const minutes = time.getMinutes().toString().padStart(2, '0');
+            const seconds = time.getSeconds().toString().padStart(2, '0');
+            
+            worldClock.textContent = `${hours}:${minutes}:${seconds}`;
+        }
+        
+        setInterval(updateWorldClock, 1000);
+        updateWorldClock();
+        
+        timezoneSelect.addEventListener('change', updateWorldClock);
+
+        // Generador de QR (simulado)
+        const qrTextInput = document.getElementById('qrText');
+        const generateQRBtn = document.getElementById('generateQR');
+        const qrCodeDiv = document.getElementById('qrCode');
+        
+        generateQRBtn.addEventListener('click', () => {
+            const text = qrTextInput.value.trim();
+            
+            if (text === '') {
+                qrCodeDiv.innerHTML = '<p>Por favor, ingresa un texto o URL</p>';
+                return;
+            }
+            
+            // En una implementación real, usarías una API o librería para generar QR
+            // Aquí solo mostramos un mensaje simulado
+            qrCodeDiv.innerHTML = `
+                <p>QR generado para: "${text}"</p>
+                <div style="width: 200px; height: 200px; margin: 0 auto; background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                    [Código QR]
+                </div>
+                <p style="margin-top: 10px; font-size: 0.9rem;">En una implementación real, aquí aparecería el código QR</p>
+            `;
+        });
+
+        // Calculadora de Fechas
+        const startDateInput = document.getElementById('startDate');
+        const endDateInput = document.getElementById('endDate');
+        const calculateDateDiffBtn = document.getElementById('calculateDateDiff');
+        const dateResult = document.getElementById('dateResult');
+        
+        // Establecer fecha actual como valor por defecto
+        const today = new Date().toISOString().split('T')[0];
+        startDateInput.value = today;
+        endDateInput.value = today;
+        
+        calculateDateDiffBtn.addEventListener('click', () => {
+            const startDate = new Date(startDateInput.value);
+            const endDate = new Date(endDateInput.value);
+            
+            if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
+                dateResult.textContent = 'Por favor, selecciona fechas válidas';
+                return;
+            }
+            
+            if (startDate > endDate) {
+                dateResult.textContent = 'La fecha de inicio debe ser anterior a la fecha de fin';
+                return;
+            }
+            
+            const diffTime = Math.abs(endDate - startDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            dateResult.textContent = `Diferencia: ${diffDays} día${diffDays !== 1 ? 's' : ''}`;
+        });
+    </script>
+</body>
+</html>
